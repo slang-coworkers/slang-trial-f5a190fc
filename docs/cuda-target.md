@@ -147,6 +147,8 @@ RWTexture2D<float2> rwt2D_2;
 
 The format names used are the same as for [GLSL layout format types](<https://www.khronos.org/opengl/wiki/Layout_Qualifier_(GLSL)>). If no format is specified Slang will _assume_ that the format is the same as the type specified.
 
+Format-converting writes are supported for `RWTexture1D`, `RWTexture2D`, `RWTexture3D`, `RWTexture1DArray` and `RWTexture2DArray` whose element type is `float`, `int` or `uint`, or a 2- or 4-component vector of one of them. The CUDA prelude implements them with the PTX `sust.p` instruction, because the CUDA runtime API has no formatted surface write.
+
 Note that the format attribution is on variables/parameters/fields and not part of the type system. This means that if you have a scenario like...
 
 ```
